@@ -1,13 +1,15 @@
 // TV host core
 (function () {
   const { avatarSrc, esc, fmt } = EE;
+  const stg = (x) => { try { window.__guard && window.__guard.stage(x); } catch (e) {} };
+  stg('scripts-loaded'); if (EE.guardBanner) EE.guardBanner();
   const app = document.getElementById('app');
   const stage = document.getElementById('stage');
   const socket = io({ transports: ['websocket', 'polling'] });
   const S = { s: null, offset: 0, lastKey: null, lastHtml: '', sk: null, seen: new Set(), started: false, bg: null, theme: null, T: 1, music: null };
   window.EEH = S;
   // ---------- scale ----------
-  function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); app.style.transform = 'scale(' + k + ')'; }
+  function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); app.style.transform = 'scale(' + k + ')'; if (EE.setScale) EE.setScale(k); }
   addEventListener('resize', fit); fit();
   // ---------- characters ----------
   const nWrap = document.getElementById('nithinWrap');
@@ -185,10 +187,11 @@
     lastSec = realSec;
   }, 200);
   // ---------- confetti ----------
-  const cv = document.getElementById('confetti'); const cx = cv.getContext('2d'); cv.width = 1920; cv.height = 1080;
+  const RC = document.documentElement.classList; const cv = document.getElementById('confetti'); const cx = cv.getContext('2d'); const CS = RC.contains('lite') ? 0.5 : 1; cv.width = 1920 * CS; cv.height = 1080 * CS; cx.scale(CS, CS); // lite: half-res canvas (CSS size unchanged)
   let parts = []; let running = false;
   const CC = ['#ff2fa6', '#33d6ff', '#ffc93c', '#c64bff', '#3dff8b', '#ffffff'];
   function confetti(n = 200, opts = {}) {
+    if (RC.contains('min')) return;
     for (let i = 0; i < n; i++) parts.push({ x: opts.x != null ? opts.x : Math.random() * 1920, y: opts.y != null ? opts.y : -20 - Math.random() * 300, vx: (Math.random() - 0.5) * (opts.x != null ? 26 : 6), vy: opts.y != null ? -Math.random() * 22 - 6 : Math.random() * 4 + 2, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3, w: 10 + Math.random() * 12, h: 6 + Math.random() * 8, c: CC[i % CC.length], life: 0 });
     if (!running) { running = true; requestAnimationFrame(tickC); }
   }
@@ -218,7 +221,7 @@
   // ---------- background / theme ----------
   const BG = { lobby: 'lobby', menu: 'lobby', guilty: 'guilty', hell: 'hell', money: 'money', sell: 'sell', under: 'under', heist: 'heist', results: 'results' };
   function setBg(name) {
-    if (S.bg === name) return; S.bg = name;
+    if (S.bg === name) return; S.bg = name; if (RC.contains('min')) return;
     const host = document.getElementById('bg');
     const old = host.querySelector('.bg-img:not(.old)');
     const d = document.createElement('div'); d.className = 'bg-img old'; d.style.backgroundImage = 'url(/assets/bg/' + name + '.webp)';
@@ -241,6 +244,7 @@
     if (s.scene === 'lobby') { rid = 'lobby'; key = 'lobby'; }
     else if (s.scene === 'menu') { rid = 'menu'; key = 'menu'; }
     else { rid = (Scenes[s.gameId + '.' + v.phase] ? s.gameId + '.' : '') + v.phase; key = v.key || rid; }
+    if (S.lastStg !== rid) { S.lastStg = rid; stg('scene:' + rid); }
     const fn = Scenes[rid] || Scenes.fallback;
     let out;
     try { out = fn(v, s, H); } catch (e) { console.error('render', rid, e); out = { html: '<div class="scene"><div class="big-q" style="position:absolute;top:400px;width:100%">' + esc(rid) + '</div></div>' }; }
@@ -327,8 +331,8 @@
   // ---------- splash ----------
   const splash = document.getElementById('splash');
   function start() {
-    if (S.started) return; S.started = true;
-    Audio2.init(); Audio2.flushPending();
+    if (S.started) return; S.started = true; stg('splash-tap');
+    stg('audio-init'); if (!RC.contains('min')) { try { Audio2.init(); Audio2.flushPending(); } catch (e) { console.warn('audio init failed', e); } } stg('audio-done');
     if (!new URLSearchParams(location.search).has('nofs')) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
     splash.classList.add('gone');
     S.music = false; render();

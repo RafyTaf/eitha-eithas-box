@@ -195,3 +195,5 @@ html.lite .bigava img,html.lite .trio img{filter:none}
 html.lite .bigava::after{content:'';position:absolute;left:12%;right:12%;bottom:-6px;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);z-index:-1}
 html.safe *,html.safe *::before,html.safe *::after{animation:none!important;transition:none!important}
 html.safe .fog{display:none}
+html.min *{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+html.min .fog{display:none}

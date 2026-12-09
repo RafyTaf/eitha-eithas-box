@@ -1,6 +1,8 @@
 // Phone controller
 (function () {
   const { avatarSrc, esc, fmt } = EE;
+  if (EE.guardBanner) EE.guardBanner();
+  try { window.__guard && window.__guard.stage('phone-scripts'); } catch (e) {}
   const socket = io({ transports: ['websocket', 'polling'] });
   const root = document.getElementById('root');
   const qs = new URLSearchParams(location.search);

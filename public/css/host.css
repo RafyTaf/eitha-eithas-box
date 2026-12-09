@@ -267,3 +267,8 @@ html.lite .marquee::before{display:none}
 /* ===== safe mode: nothing animates, no backgrounds ===== */
 html.safe *,html.safe *::before,html.safe *::after{animation:none!important;transition:none!important}
 html.safe #bg .bg-img,html.safe #bg .beams,html.safe #bg .particles,html.safe #confetti{display:none}
+
+/* ===== minimal mode (after repeated crashes, or ?safe=2): no background art, no confetti, system fonts, silent ===== */
+html.min #bg .bg-img,html.min #bg .vignette,html.min #bg .particles,html.min #confetti{display:none}
+html.min #bg{background:radial-gradient(ellipse at 50% 30%,#2a0a4a,#0b0016 70%)}
+html.min *{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
