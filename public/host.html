@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eitha Eitha's Box - TV</title>
+<link rel="icon" href="/assets/characters/potato/sit.webp">
+<link rel="stylesheet" href="/css/fonts.css"><link rel="stylesheet" href="/css/host.css"><link rel="stylesheet" href="/css/scenes.css">
+</head><body>
+<div id="viewport"><div id="app" data-scene="lobby">
+  <div id="bg"><div class="bg-tint"></div><div class="beams"></div><div class="particles"></div><div class="scan"></div><div class="vignette"></div></div>
+  <div id="stage"></div>
+  <div id="hud">
+    <div id="timer" class="hide"><svg viewBox="0 0 132 132"><circle class="bgc" cx="66" cy="66" r="54"/><circle class="fg" cx="66" cy="66" r="54"/></svg><span>0</span></div>
+    <div id="roomtag" class="hide"><div class="lbl">JOIN AT<b>scan the code</b></div><div class="code">----</div><img alt="QR"></div>
+    <div id="strip" class="hide"></div>
+  </div>
+  <div id="nithinWrap"><div id="nithin"></div></div>
+  <div id="bubble" class="bubble"><div class="who">NITHIN</div><div class="txt"></div></div>
+  <div id="potato"></div>
+  <div id="pbubble" class="bubble"><div class="who">POTATO</div><div class="txt"></div></div>
+  <div id="fxLayer"><canvas id="confetti"></canvas><div id="pops"></div><div id="toasts"></div><div id="wipe"><span></span></div></div>
+  <button id="gear" title="Settings">⚙</button>
+  <div id="settings" class="glass">
+    <h3>SETTINGS</h3>
+    <label>MUSIC <input type="range" name="music" min="0" max="100"></label>
+    <label>SFX <input type="range" name="sfx" min="0" max="100"></label>
+    <label>NITHIN'S VOICE <input type="range" name="voice" min="0" max="100"></label>
+    <label>MUTE NITHIN <div class="toggle" id="muteN"></div></label>
+    <div class="row"><button class="btn alt" id="fsBtn">FULLSCREEN</button><button class="btn" id="quitBtn">QUIT TO MENU</button><button class="btn warn" id="lobbyBtn">LOBBY</button></div>
+  </div>
+  <div id="splash"><div class="logo neon flicker">EITHA EITHA'S<br>BOX</div><div class="press">CLICK OR PRESS ANY KEY</div><div class="hint">Turn the volume up. Nithin hates silence almost as much as he hates you.</div></div>
+</div></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/common.js"></script><script src="/js/audio.js"></script><script src="/js/characters.js"></script>
+<script src="/js/scenes/core.js"></script><script src="/js/scenes/guilty.js"></script><script src="/js/scenes/hell.js"></script><script src="/js/scenes/money.js"></script><script src="/js/scenes/sell.js"></script><script src="/js/scenes/under.js"></script><script src="/js/scenes/heist.js"></script>
+<script src="/js/host.js"></script>
+</body></html>

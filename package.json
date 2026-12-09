@@ -1,0 +1,30 @@
+{
+  "name": "eitha-eithas-box",
+  "version": "1.0.0",
+  "description": "Jackbox-style adult party game: TV host + phone controllers",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "TIME_SCALE=0.5 node server/index.js",
+    "sim": "node test/sim.js",
+    "e2e": "node test/e2e.js 3 all",
+    "e2e:6": "node test/e2e.js 6 all",
+    "voice": "node scripts/generate-voice.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0",
+    "socket.io-client": "^4.8.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

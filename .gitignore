@@ -1,0 +1,13 @@
+node_modules/
+*.log
+.DS_Store
+# large raw art / source material (committed character art and backgrounds are WebP)
+*.png
+*.jpg
+*.jpeg
+*.psd
+*.ai
+/refs/
+/raw/
+/eitha-refs/
+# generated voice audio is added later on purpose; keep mp3 tracked once generated

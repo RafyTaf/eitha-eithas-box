@@ -1,0 +1,19 @@
+# Render Blueprint for Eitha Eitha's Box (TV host + phone controllers, socket.io)
+# Create the service from the Render Dashboard: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: eitha-eithas-box
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: TIME_SCALE
+        value: "1"
+      # Set later in the Dashboard only if you want the QR code to use a custom domain.
+      # Leave unset to use the request host (https://<service>.onrender.com).
+      - key: PUBLIC_URL
+        sync: false
