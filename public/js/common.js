@@ -34,7 +34,7 @@
       b.innerHTML = 'The page crashed' + (G.lastCrashStage ? ' (at: ' + esc(G.lastCrashStage) + ')' : '') + ' so ' + (names[G.level] || 'safe mode') + ' is on. <a href="?full=1" style="color:#ffc93c">Try full quality</a> <span id="gbx" style="cursor:pointer;margin-left:6px">✕</span>';
       document.body.appendChild(b); b.querySelector('#gbx').onclick = () => b.remove(); setTimeout(() => b.remove(), 30000);
     };
-    if (G.crashes > 0 || G.level >= 2) { if (document.body) add(); else document.addEventListener('DOMContentLoaded', add); }
+    if (G.crashes > 0 || G.total > 0) { if (document.body) add(); else document.addEventListener('DOMContentLoaded', add); }
   }
   g.EE = { setScale, guardBanner, avatarSrc, esc, money, fmt, preload, KNOWN, GAME_NAMES, isKnown: (k) => !!KNOWN[k] };
 })(window);

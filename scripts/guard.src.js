@@ -5,13 +5,13 @@ function rd(){var v=null,m;try{v=localStorage.getItem(K)}catch(e){}if(v==null)tr
 var g=rd();
 function wr(){var v=JSON.stringify(g);try{localStorage.setItem(K,v)}catch(e){}try{sessionStorage.setItem(K,v)}catch(e){}try{document.cookie='eg='+encodeURIComponent(v)+';path=/;max-age=1800;SameSite=Lax'}catch(e){}}
 var unclean=g.run===1&&n-(g.rt||0)<1800000;
-g.c=unclean?(g.c||0)+1:(g.c||0);
+g.c=(unclean||q.get('sim')==='crash')?(g.c||0)+1:(g.c||0);
 if(unclean){g.cs=g.s||'start';g.cn=(g.cn||0)+1}
 var ua=navigator.userAgent||'',ios=/iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
 small=false,tv=/SMART-?TV|Tizen|Web0S|webOS|NetCast|VIDAA|HbbTV|BRAVIA|Roku|CrKey|AFTM|AFTB/i.test(ua),lowmem=(navigator.deviceMemory||8)<=2;
 try{small=Math.min(screen.width,screen.height)<900&&matchMedia('(pointer:coarse)').matches}catch(e){}
 var lvl=0;
-if(unclean){lvl=g.c>=(ios?2:3)?3:2;if(lvl>(g.l||0)){g.l=lvl;g.lt=n+1200000}}
+if(unclean||q.get('sim')==='crash'){lvl=g.c>=(ios?2:3)?3:2;if(lvl>(g.l||0)){g.l=lvl;g.lt=n+1200000}}
 if(g.l&&n<(g.lt||0))lvl=Math.max(lvl,g.l);else if(!unclean){g.l=0}
 var s=q.get('safe'),full=q.has('full')||s==='0';
 if(full){lvl=0;g.l=0;g.c=0}

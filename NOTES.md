@@ -54,3 +54,6 @@ Changes:
 - URL overrides: ?safe=1, ?safe=2 (or ?min=1), ?lite=1, ?full=1 (forces full, clears sticky).
 - Lite: confetti canvas half-res; avatar tier picked from the on-screen size of the scaled stage.
 - test/e2e-wk.js = TV in real WebKit (TVDEV='iPhone 13 landscape', TVQ='&safe=2'), phones in Chromium. test/guard.js = guard levels.
+
+## Phase 5 - iPhone safe-mode splash tap did nothing
+Cause (from code): safe/min mode CSS is html.safe *{animation:none!important}; the splash only disappears via #splash.gone{animation:fadeOut ... forwards}, so in safe mode the splash stayed on screen forever even though start() ran. Fix: #splash.gone also sets opacity:0/visibility:hidden/pointer-events:none; start() sets display:none inline; listens to pointerup/touchend/click on the splash + keydown; start() wrapped in try/catch (audio, fullscreen on iPhone can throw) and idempotent; visible TAP TO START button; wording "TAP OR PRESS ANY KEY" on touch devices. Crash banner now only shows when a crash was actually recorded; ?sim=crash simulates a crash (guard testing).

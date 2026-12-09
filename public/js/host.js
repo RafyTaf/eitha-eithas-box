@@ -330,14 +330,33 @@
   addEventListener('keydown', (e) => { if (e.key === 'm') { mt.click(); } if (e.key === 'f') set.querySelector('#fsBtn').click(); });
   // ---------- splash ----------
   const splash = document.getElementById('splash');
-  function start() {
+  function start(ev) {
+    if (ev && ev.type === 'keydown' && /^(INPUT|TEXTAREA|SELECT)$/.test((ev.target && ev.target.tagName) || '')) return;
     if (S.started) return; S.started = true; stg('splash-tap');
-    stg('audio-init'); if (!RC.contains('min')) { try { Audio2.init(); Audio2.flushPending(); } catch (e) { console.warn('audio init failed', e); } } stg('audio-done');
-    if (!new URLSearchParams(location.search).has('nofs')) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
+    try { socket.emit('host:action', { t: 'greet' }); } catch (e) {}
+    stg('audio-init');
+    if (!RC.contains('min')) { try { Audio2.init(); Audio2.flushPending(); } catch (e) { console.warn('audio init failed', e); } }
+    stg('audio-done');
+    try { // iPhone Safari has no element fullscreen: it can throw, so never let it block advancing
+      if (!new URLSearchParams(location.search).has('nofs') && document.documentElement.requestFullscreen) { const pr = document.documentElement.requestFullscreen(); if (pr && pr.catch) pr.catch(() => {}); }
+    } catch (e) {}
     splash.classList.add('gone');
-    S.music = false; render();
-    socket.emit('host:action', { t: 'greet' });
+    try { splash.style.display = 'none'; } catch (e) {} // belt and braces: safe mode disables animations, so hide it directly too
+    S.music = false;
+    try { render(); } catch (e) { console.warn('render after start', e); }
+    stg('started');
   }
-  splash.addEventListener('click', start); addEventListener('keydown', (e) => { if (!S.started) start(); });
+  // Any input starts: pointerup / touchend / click / keydown. start() is idempotent, so duplicates are harmless.
+  ['pointerup', 'touchend', 'click'].forEach((t) => splash.addEventListener(t, start)); // splash only: never intercepts touches on settings/gear later
+  addEventListener('keydown', start);
+  // Visible button (a real <button>, so iOS always treats the tap as a click on an interactive element) and touch-friendly wording.
+  try {
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'splashBtn'; btn.textContent = 'TAP TO START';
+    const press = splash.querySelector('.press');
+    const touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    if (press) { press.textContent = touch ? 'TAP OR PRESS ANY KEY' : 'CLICK OR PRESS ANY KEY'; splash.insertBefore(btn, press.nextSibling); }
+    else splash.appendChild(btn);
+    btn.addEventListener('click', start);
+  } catch (e) {}
   if (!document.documentElement.classList.contains('safe')) (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => ['sit', 'bark', 'run', 'sneaky', 'wag', 'smug'].forEach((n) => { const i = new Image(); i.decoding = 'async'; i.src = '/assets/characters/potato/' + n + (document.documentElement.classList.contains('lite') ? '.m' : '') + '.webp'; }));
 })();
