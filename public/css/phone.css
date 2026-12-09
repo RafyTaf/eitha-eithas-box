@@ -186,3 +186,12 @@ input[type=range]{width:100%;accent-color:var(--a);height:34px}
 .timer.low i{background:#ff2a4a}
 .off{position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px;text-align:center;font-family:'Bungee';background:#ff2a4a;display:none}
 .off.on{display:block}
+
+/* ===== lite mode (iOS / small touch screens / crash-loop recovery) ===== */
+html.lite body{background-attachment:scroll}
+html.lite body::before{display:none}
+html.lite .hdr{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,0,22,.96)}
+html.lite .bigava img,html.lite .trio img{filter:none}
+html.lite .bigava::after{content:'';position:absolute;left:12%;right:12%;bottom:-6px;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);z-index:-1}
+html.safe *,html.safe *::before,html.safe *::after{animation:none!important;transition:none!important}
+html.safe .fog{display:none}

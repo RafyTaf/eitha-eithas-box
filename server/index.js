@@ -14,7 +14,8 @@ const io = new Server(server, { pingInterval: 10000, pingTimeout: 20000, maxHttp
 const PUB = path.join(__dirname, '..', 'public');
 
 app.disable('x-powered-by');
-app.use(express.static(PUB, { maxAge: '1h', extensions: ['html'] }));
+// art and fonts are immutable-ish (7d); code/pages always revalidate (ETag) so a redeploy reaches phones immediately
+app.use(express.static(PUB, { extensions: ['html'], setHeaders: (res, fp) => { res.setHeader('Cache-Control', /[\\/](assets|fonts)[\\/]/.test(fp) ? 'public, max-age=604800' : 'no-cache'); } }));
 app.get('/host', (req, res) => res.sendFile(path.join(PUB, 'host.html')));
 app.get('/img/:code/:id', (req, res) => {
   const r = rooms.get(String(req.params.code).toUpperCase());

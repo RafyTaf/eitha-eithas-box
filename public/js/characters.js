@@ -148,12 +148,13 @@
   // ---------------- Potato ----------------
   const POSES = ['sit', 'bark', 'run', 'sneaky', 'wag', 'smug'];
   function Potato(root) {
-    root.innerHTML = '<div class="speedlines"></div><img class="pimg" src="/assets/characters/potato/sit.webp" alt="Potato"><div class="bowl">BOWL</div>';
+    const PSUF = document.documentElement.classList.contains('lite') ? '.m' : '';
+    root.innerHTML = '<div class="speedlines"></div><img class="pimg" src="/assets/characters/potato/sit' + PSUF + '.webp" alt="Potato"><div class="bowl">BOWL</div>';
     const img = root.querySelector('.pimg');
     let home = { x: 1660, y: 730, w: 220 }; let busy = 0; let timers = [];
     const set = (p) => { if (p.x != null) root.style.setProperty('--px', p.x + 'px'); if (p.y != null) root.style.setProperty('--py', p.y + 'px'); if (p.w != null) root.style.setProperty('--pw', p.w + 'px'); pos = { ...pos, ...p }; };
     let pos = { ...home };
-    const pose = (n) => { if (POSES.includes(n)) img.src = '/assets/characters/potato/' + n + '.webp'; };
+    const pose = (n) => { if (POSES.includes(n)) img.src = '/assets/characters/potato/' + n + PSUF + '.webp'; };
     const cls = (...c) => { root.className = c.filter(Boolean).join(' '); };
     const later = (ms, fn) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
     const clear = () => { timers.forEach(clearTimeout); timers = []; };

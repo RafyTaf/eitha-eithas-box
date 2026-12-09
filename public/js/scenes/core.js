@@ -44,7 +44,7 @@ window.Scenes = {};
     const vip = s.players.find((p) => p.vip && p.connected) || s.players[0];
     const cabs = s.games.map((g, i) => '<div class="cab slide-up d' + (i + 1) + (s.lastGameId === g.id ? ' last' : '') + '" data-k="cab' + g.id + '" data-act="pick" data-game="' + g.id + '" style="--gc:' + g.color + ';--gf:\'' + GFONT[g.id] + '\'">' +
       '<div class="cab-top"><span>' + H.esc(g.title) + '</span></div>' +
-      '<div class="cab-screen" style="background-image:url(/assets/bg/' + g.id + '.webp)"><div class="cab-icon">' + GICON[g.id] + '</div><div class="cab-num">' + (i + 1) + '</div></div>' +
+      '<div class="cab-screen" style="background-image:url(/assets/bg/thumb/' + g.id + '.webp)"><div class="cab-icon">' + GICON[g.id] + '</div><div class="cab-num">' + (i + 1) + '</div></div>' +
       '<div class="cab-panel"><i class="stick"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>' +
       '<div class="cab-tag">' + H.esc(g.tagline) + '</div><div class="cab-time">' + g.time + '</div>' + (s.lastGameId === g.id ? '<div class="cab-last">LAST PLAYED</div>' : '') + '</div>').join('');
     return {

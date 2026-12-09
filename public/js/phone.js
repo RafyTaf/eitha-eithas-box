@@ -16,14 +16,14 @@
   function send(d) { const s = st.view && st.view.screen; socket.emit('player:input', { ...d, k: s ? s.key : null }); }
   function vib(p) { try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(p); } catch (e) {} }
   function me() { return (st.view && st.view.me) || {}; }
-  function bigAva(expr) { const m = me(); return '<div class="bigava"><img src="' + avatarSrc(m.key, EE.isKnown(m.key) ? expr || 'neutral' : 'neutral') + '" alt=""></div>'; }
-  function miniAva(p) { return '<span class="oa" style="--pc:' + p.color + '"><img src="' + avatarSrc(p.key, 'neutral') + '" alt=""></span>'; }
+  function bigAva(expr) { const m = me(); return '<div class="bigava"><img src="' + avatarSrc(m.key, EE.isKnown(m.key) ? expr || 'neutral' : 'neutral', 220) + '" alt=""></div>'; }
+  function miniAva(p) { return '<span class="oa" style="--pc:' + p.color + '"><img src="' + avatarSrc(p.key, 'neutral', 62) + '" alt=""></span>'; }
   function P(id) { return ((st.view && st.view.players) || []).find((p) => p.id === id); }
   // ---------- join ----------
   function joinForm(err) {
     st.joined = false; st.sig = 'join';
     document.body.dataset.game = '';
-    root.innerHTML = '<div class="join"><div class="logo">EITHA EITHA\'S<b>BOX</b></div><div class="trio"><img src="/assets/characters/carly/smug.webp"><img src="/assets/characters/emily/laugh.webp"><img src="/assets/characters/sophie/neutral.webp"></div>' +
+    root.innerHTML = '<div class="join"><div class="logo">EITHA EITHA\'S<b>BOX</b></div><div class="trio"><img src="/assets/characters/carly/smug.s.webp"><img src="/assets/characters/emily/laugh.s.webp"><img src="/assets/characters/sophie/neutral.s.webp"></div>' +
       '<input class="code" id="jcode" type="text" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" value="' + esc(st.code) + '">' +
       '<input id="jname" type="text" maxlength="14" placeholder="Your name" autocomplete="off" value="' + esc(last.name || '') + '">' +
       '<button class="btn" id="jbtn" data-submit>JOIN THE CHAOS</button><div class="err">' + esc(err || '') + '</div><div class="small">Carly, Emily and Sophie: type your name and your cartoon finds you. Everyone else gets a weird mascot.</div></div>';
@@ -42,7 +42,7 @@
       if (st.view) render();
     });
   }
-  async function keepAwake() { try { if ('wakeLock' in navigator && !st.wake) { st.wake = await navigator.wakeLock.request('screen'); st.wake.addEventListener('release', () => (st.wake = null)); } } catch (e) {} }
+  async function keepAwake() { try { if (document.documentElement.classList.contains('safe')) return; if ('wakeLock' in navigator && !st.wake) { st.wake = await navigator.wakeLock.request('screen'); st.wake.addEventListener('release', () => (st.wake = null)); } } catch (e) {} }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && st.joined) keepAwake(); });
   // ---------- frame ----------
   function frame() {
@@ -53,7 +53,7 @@
     const hd = root.querySelector('.hdr'); if (!hd) return;
     hd.style.setProperty('--pc', m.color);
     hd.querySelector('.me').style.setProperty('--pc', m.color);
-    const img = hd.querySelector('.me img'); const src = avatarSrc(m.key, 'neutral'); if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    const img = hd.querySelector('.me img'); const src = avatarSrc(m.key, 'neutral', 54); if (img.getAttribute('src') !== src) img.setAttribute('src', src);
     hd.querySelector('.nm').innerHTML = esc(m.name) + (m.vip ? '<span class="vipb">VIP</span>' : '');
     hd.querySelector('.sc').textContent = m.score != null ? fmt(m.score, v.unit) : (m.wins ? '🏆 ' + m.wins + ' win' + (m.wins > 1 ? 's' : '') : 'READY');
     hd.querySelector('.rc span').textContent = v.code;

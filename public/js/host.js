@@ -17,7 +17,7 @@
     lobby: { x: 40, y: 300, w: 500 }, menu: { x: 30, y: 560, w: 330 }, left: { x: 20, y: 590, w: 300 }, right: { x: 1600, y: 590, w: 300 },
     judge: { x: 800, y: 6, w: 320 }, center: { x: 700, y: 250, w: 520 }, corner: { x: 20, y: 660, w: 240 }, top: { x: 30, y: 170, w: 300 }, podium: { x: 30, y: 300, w: 380 }, bigleft: { x: 40, y: 330, w: 440 },
   };
-  const PPOS = { home: { x: 1650, y: 735, w: 220 }, left: { x: 300, y: 760, w: 190 }, lobby: { x: 1500, y: 835, w: 240 }, menu: { x: 1660, y: 740, w: 230 }, podium: { x: 1570, y: 640, w: 300 }, low: { x: 1650, y: 820, w: 200 } };
+  const PPOS = { home: { x: 1650, y: 735, w: 220 }, left: { x: 300, y: 760, w: 190 }, lobby: { x: 1530, y: 868, w: 200 }, menu: { x: 1660, y: 740, w: 230 }, podium: { x: 1570, y: 640, w: 300 }, low: { x: 1650, y: 820, w: 200 } };
   let nPos = NPOS.lobby, nPosName = 'lobby';
   function placeNithin(name) {
     if (name === 'hidden') { nWrap.classList.add('hidden'); return; }
@@ -104,7 +104,7 @@
       const known = EE.isKnown(p.key);
       const cls = ['ava', known ? 'known' : 'generic', expr, o.full ? 'full' : '', o.dim ? 'dim' : '', o.cls || ''].join(' ');
       return '<div class="' + cls + '" style="--pc:' + p.color + ';' + (o.size ? '--s:' + o.size + 'px;' : '') + (o.style || '') + '"' + (o.k ? ' data-k="' + o.k + '"' : '') + '>' +
-        '<div class="face"><img src="' + avatarSrc(p.key, expr) + '" alt=""></div>' + (o.noname ? '' : '<div class="nm">' + esc(p.name) + '</div>') +
+        '<div class="face"><img decoding="async" src="' + avatarSrc(p.key, expr, (o.size || 150) * (o.full ? 1 : 1.18)) + '" alt=""></div>' + (o.noname ? '' : '<div class="nm">' + esc(p.name) + '</div>') +
         (o.badge != null ? '<div class="badge">' + o.badge + '</div>' : '') + (o.check ? '<div class="check">✓</div>' : '') + '</div>';
     },
     expr(id) {
@@ -226,7 +226,7 @@
     requestAnimationFrame(() => requestAnimationFrame(() => d.classList.remove('old')));
     if (old) { old.classList.add('old'); setTimeout(() => old.remove(), 1200); }
   }
-  (function particles() { const p = document.querySelector('#bg .particles'); for (let i = 0; i < 40; i++) { const e = document.createElement('i'); e.style.left = Math.random() * 100 + '%'; e.style.animationDuration = 8 + Math.random() * 12 + 's'; e.style.animationDelay = -Math.random() * 20 + 's'; p.appendChild(e); } })();
+  (function particles() { const p = document.querySelector('#bg .particles'); const root = document.documentElement.classList; for (let i = 0, n = root.contains('safe') ? 0 : root.contains('lite') ? 8 : 40; i < n; i++) { const e = document.createElement('i'); e.style.left = Math.random() * 100 + '%'; e.style.animationDuration = 8 + Math.random() * 12 + 's'; e.style.animationDelay = -Math.random() * 20 + 's'; p.appendChild(e); } })();
   // ---------- render ----------
   function render() {
     const s = S.s; if (!s) return;
@@ -274,7 +274,8 @@
     });
   }
   socket.on('connect', hello);
-  socket.on('view', (s) => { S.offset = s.now - Date.now(); S.s = s; S.T = s.T || 1; render(); });
+  let warmKey = '';
+  socket.on('view', (s) => { S.offset = s.now - Date.now(); S.s = s; S.T = s.T || 1; const wk = (s.players || []).map((p) => p.key).join(','); if (wk !== warmKey) { warmKey = wk; EE.preload(s.players); } render(); });
   socket.on('fx', (e) => {
     switch (e.type) {
       case 'say': onSay(e); break;
@@ -334,5 +335,5 @@
     socket.emit('host:action', { t: 'greet' });
   }
   splash.addEventListener('click', start); addEventListener('keydown', (e) => { if (!S.started) start(); });
-  EE.preload();
+  if (!document.documentElement.classList.contains('safe')) (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => ['sit', 'bark', 'run', 'sneaky', 'wag', 'smug'].forEach((n) => { const i = new Image(); i.decoding = 'async'; i.src = '/assets/characters/potato/' + n + (document.documentElement.classList.contains('lite') ? '.m' : '') + '.webp'; }));
 })();

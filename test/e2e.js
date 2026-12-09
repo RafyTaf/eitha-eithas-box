@@ -30,6 +30,10 @@ const errors = [];
     phones.push(p);
   }
   const vip = phones[0];
+  if (process.env.SAMPLE) {
+    const sess = []; for (const [n, pg] of [['TV', tv], ['P1', phones[0]]]) { const c = await pg.createCDPSession(); await c.send('Performance.enable'); sess.push([n, c]); }
+    const out = []; setInterval(async () => { for (const [n, c] of sess) { try { const m = (await c.send('Performance.getMetrics')).metrics; const g = (k) => (m.find((x) => x.name === k) || {}).value; out.push(n + ' t=' + Math.round(process.uptime()) + 's heap=' + Math.round(g('JSHeapUsedSize') / 1e6) + 'MB nodes=' + g('Nodes') + ' listeners=' + g('JSEventListeners') + ' docs=' + g('Documents')); } catch (e) {} } fs.writeFileSync(process.env.SAMPLE, out.join('\n')); }, 5000);
+  }
   const shot = async (page, name) => { try { await page.screenshot({ path: path.join(SHOTS, name + '.png') }); } catch (e) { errors.push('shot ' + name + ' ' + e.message); } };
   await sleep(1500); await shot(tv, '00_lobby'); await shot(phones[1], '00_phone_lobby');
   const tvState = () => tv.evaluate(() => { const s = window.EEH.s; return s ? { scene: s.scene, game: s.gameId, phase: s.view && s.view.phase, key: s.view && s.view.key, kind: s.view && s.view.potato && s.view.potato.kind } : {}; });

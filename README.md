@@ -55,7 +55,7 @@ Every game ends with a tally, Potato's surprise bonus, animated podiums, Nithin'
 - **Character art:** `public/assets/characters/<carly|emily|sophie>/<neutral|laugh|smug|shock|lose|win>.webp`
   - Potato poses go in `public/assets/characters/potato/<sit|bark|run|sneaky|wag|smug>.webp`.
   - Generic avatars go in `public/assets/characters/generic/g1..g8.webp`.
-  - Keep the same file names to swap in new art (square-ish, transparent background, about 512px).
+  - Keep the same file names to swap in new art, then run python3 scripts/make-variants.py to rebuild the small .s/.m variants and menu thumbnails that phones use.
 - **Backgrounds:** `public/assets/bg/<lobby|guilty|hell|money|sell|under|heist|results>.webp` (1920x1080).
 - **Nithin's voice:** `public/audio/nithin/<lineId>.mp3`.
   - Name-specific variants are named `<lineId>__carly.mp3` (or `__emily` / `__sophie`).

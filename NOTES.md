@@ -39,3 +39,9 @@ NEXT: phone client (public/index.html, css/phone.css, js/phone.js) -> puppeteer 
 - Server now binds 0.0.0.0. Join URL: PUBLIC_URL if set, else x-forwarded-proto + x-forwarded-host/host; https fallback for *.onrender.com hosts. Tested through a local reverse proxy mimicking Render: websocket + polling clients connect; joinUrl = https://eitha-eithas-box.onrender.com/?room=XXXX.
 - .gitignore: raw art (png/jpg/psd/ai, refs folders). All committed art is WebP.
 - GitHub: connected account is RafyTaf. The cursor-github MCP has no create-repository or push-file tool, and gh on the box is not logged in -> repo NOT created, NOT pushed.
+
+## iOS Safari "problem repeatedly occurred" fix (Dec 9, ~12:30 PM ET)
+- Could not reproduce in Chromium (no crash, heap ~2MB, no reload code anywhere: no location.reload, no service worker). WebKit can't run on this box (missing system libs), so the cause is inferred from what is heavy for iOS.
+- Changes: phone/TV avatar variants (.s 240px / .m 500px) chosen by display size (EE.avatarSrc(key, expr, w)); no more preloading of all 26 avatars + 8 backgrounds (lazy, idle, only players in the room); menu cabinets use bg/thumb; Latin-subset .woff fonts (1.58MB -> 0.36MB); html.lite (iOS/small touch) removes Ken Burns bg, rotating mix-blend beams, 260px inset vignette, scanlines, drop-shadow filters, backdrop-filter, 40->8 particles; Potato uses .m poses; crash-loop guard (3 loads in 90s in one tab => html.safe: no animation, no bg images/particles/confetti, no wake lock); static caching: assets/fonts 7d, code no-cache.
+- scripts/make-variants.py regenerates variants after art swaps. test/mem.js measures weight/decoded MB in iPhone emulation; test/guard.js checks lite/safe switching.
+- e2e 3p all 6 games pass, 0 errors (shots /workspace/eitha-shots/e2e-3p-fix).

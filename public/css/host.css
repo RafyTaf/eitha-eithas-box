@@ -255,3 +255,15 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:'Ru
 @keyframes fadeOut{to{opacity:0;visibility:hidden}}
 
 .bubble.lob{font-size:30px;padding:16px 24px 18px}.bubble.lob::after{bottom:-24px;left:70px;border:0;border-right:6px solid var(--ink);border-bottom:6px solid var(--ink);box-shadow:4px 4px 0 var(--pink)}
+
+/* ===== lite mode (phones / iPads / crash-loop recovery): same look, far fewer big composited layers ===== */
+html.lite #bg .bg-img{animation:none;inset:0;transition:opacity 1s}
+html.lite #bg .beams{display:none}
+html.lite #bg .scan{display:none}
+html.lite #bg .vignette{box-shadow:none;background:radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.82) 100%)}
+html.lite #bg .particles i{box-shadow:none}
+html.lite #nithin,html.lite #potato .pimg,html.lite .ava.full .face img,html.lite #timer svg,html.lite .pchip .crown{filter:none}
+html.lite .marquee::before{display:none}
+/* ===== safe mode: nothing animates, no backgrounds ===== */
+html.safe *,html.safe *::before,html.safe *::after{animation:none!important;transition:none!important}
+html.safe #bg .bg-img,html.safe #bg .beams,html.safe #bg .particles,html.safe #confetti{display:none}

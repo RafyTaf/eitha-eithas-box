@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>/* crash-loop guard + lite mode: 3+ loads in 90s (e.g. Safari auto-reloading after a WebContent crash) => safe mode */(function(){try{var d=document.documentElement,k='eitha:loads',n=Date.now(),a=[];try{a=JSON.parse(sessionStorage.getItem(k)||'[]').filter(function(t){return n-t<90000})}catch(e){}a.push(n);try{sessionStorage.setItem(k,JSON.stringify(a))}catch(e){}var ua=navigator.userAgent,ios=/iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);var small=Math.min(screen.width,screen.height)<900&&matchMedia('(pointer:coarse)').matches;if(a.length>=3)d.classList.add('safe');if(a.length>=3||ios||small)d.classList.add('lite')}catch(e){}})();</script>
 <title>Eitha Eitha's Box - TV</title>
-<link rel="icon" href="/assets/characters/potato/sit.webp">
+<link rel="icon" href="/assets/characters/potato/sit.s.webp">
 <link rel="stylesheet" href="/css/fonts.css"><link rel="stylesheet" href="/css/host.css"><link rel="stylesheet" href="/css/scenes.css">
 </head><body>
 <div id="viewport"><div id="app" data-scene="lobby">
